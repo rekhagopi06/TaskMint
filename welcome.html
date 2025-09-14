@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome | Advanced To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"></head>
+
+
+  
+<style>    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --shadow: rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .welcome-container {
+      text-align: center;
+      background: var(--card);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px var(--shadow);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .get-started-btn {
+      background: var(--accent);
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .get-started-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #0b1220;
+      color: #e6eef6;
+    }
+
+    body.dark .welcome-container {
+      background: #111c2d;
+    }
+
+    body.dark p {
+      color: #9fb4d4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome-container">
+    <h1>Welcome to TaskMint</h1>
+    <p>Organize your tasks efficiently, with real-time sync, dark mode, priorities, and more.</p>
+    <a class="get-started-btn" href="index.html">Get Started</a>
+  </div>
+
+  <script>
+    // Optional: Load dark mode if user previously set it
+    if (localStorage.getItem('_todo_theme_') === 'dark') {
+      document.body.classList.add('dark');
+    }
+  </script>
+
+</body>
+</html>

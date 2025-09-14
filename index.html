@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Real-Time To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>✅TaskMint</h1>
+        <p class="sub">Fast, responsive, and synced across tabs</p>
+      </div>
+
+      <div class="controls">
+        <button id="themeToggle" class="icon-btn" aria-pressed="false">🌙</button>
+      </div>
+    </header>
+
+    <section class="creator card">
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input id="taskInput" placeholder="Add a new task..." aria-label="Task description" />
+        <select id="priority">
+          <option value="normal">Normal</option>
+          <option value="high">High 🔥</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="dueDate" type="date" aria-label="Due date" />
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+      <p id="formMsg" class="form-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="toolbar card">
+      <div class="left">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="active">Active</button>
+          <button class="filter" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <input id="search" placeholder="Search tasks..." aria-label="Search tasks" />
+        <button id="clearAll" class="danger">Clear All</button>
+      </div>
+    </section>
+
+    <section class="list card">
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyMsg" class="empty">No tasks yet — add your first one ✨</p>
+    </section>
+
+    <footer class="footer">
+      <small>Stored locally • Real-time sync via <code>BroadcastChannel</code></small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
